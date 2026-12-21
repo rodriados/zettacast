@@ -1,28 +1,26 @@
 {
-	"name": "rodriados/zettacast",
-	"description": "A simple, fast and lightweight PHP dependency injection framework.",
-	"keywords": [
-		"dependency injection", "DI"
-	],
+	"name": "rodriados/zettacast-monorepo",
+	"description": "Development workspace for the Zettacast runtime and compiler.",
+	"type": "project",
 	"license": "MIT",
-	"author": [
+	"repositories": [
 		{
-			"name": "Rodrigo Siqueira",
-			"email": "rodriados@gmail.com"
+			"type": "path",
+			"url": "src/*",
+			"options": {
+				"versions": {
+					"rodriados/zettacast": "0.1.x-dev",
+					"rodriados/zettacast-compiler": "0.1.x-dev"
+				}
+			}
 		}
 	],
 	"require": {
-		"php": "^8.2"
+		"php": "^8.2",
+		"rodriados/zettacast": "^0.1@dev"
 	},
 	"require-dev": {
+		"rodriados/zettacast-compiler": "^0.1@dev",
 		"phpunit/phpunit": "^10.0"
-	},
-	"autoload": {
-		"psr-4": {
-			"Zettacast\\": "src/"
-		}
-	},
-	"archive": {
-		"exclude": ["/test"]
 	}
 }

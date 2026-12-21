@@ -1,0 +1,20 @@
+{
+	"name": "rodriados/zettacast-compiler",
+	"description": "Build-time dependency injection compiler for Zettacast.",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Rodrigo Siqueira",
+			"email": "rodriados@gmail.com"
+		}
+	],
+	"require": {
+		"php": "^8.2",
+		"rodriados/zettacast": "^0.1"
+	},
+	"autoload": {
+		"psr-4": {
+			"Zettacast\\Compiler\\": "src/"
+		}
+	}
+}

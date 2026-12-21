@@ -1,0 +1,30 @@
+schema: spec-driven
+
+rules:
+  proposal:
+    - Aim for 250 words or fewer. Exceed this when needed to explain scope, impact or breaking changes.
+    - State the problem and proposed outcome directly. Leave detailed requirements, design decisions and implementation steps to their respective artifacts.
+
+operations:
+  archive:
+    guidance:
+      - Before finishing, briefly summarize what changed, where it was archived, which specs were synced or skipped, and any outstanding issues.
+
+lifecycle:
+  actions:
+    remind-to-archive:
+      instructions: |
+        End the implementation summary with a reminder to review and archive this change.
+        Include its name and flag any outstanding verification. Leave archiving to the user or an explicit request.
+    check-unarchived-changes:
+      instructions: |
+        Run `openspec list --json` for the current project, preserving any selected store.
+        If any changes have status "complete", briefly list their names as pending review and archive.
+        Continue with the new proposal without waiting or archiving anything.
+  triggers:
+    - on: change.apply.completed
+      action: remind-to-archive
+      mode: auto
+    - on: change.create.before
+      action: check-unarchived-changes
+      mode: auto

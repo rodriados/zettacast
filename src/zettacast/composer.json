@@ -1,0 +1,19 @@
+{
+	"name": "rodriados/zettacast",
+	"description": "Runtime and module contracts for Zettacast.",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Rodrigo Siqueira",
+			"email": "rodriados@gmail.com"
+		}
+	],
+	"require": {
+		"php": "^8.2"
+	},
+	"autoload": {
+		"psr-4": {
+			"Zettacast\\": "src/"
+		}
+	}
+}

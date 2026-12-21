@@ -1,13 +1,25 @@
+# Composer and local configuration
+vendor/
+auth.json
+*.phar
+.env
+.env.*
+!.env.example
+/*.ini
+
+# Test and build output
+.phpunit.cache/
+.phpunit.result.cache
+/build/
+/tmp/
+
+# Local tools and editor files
+/.agents/
+/.aws/
+/.codex/
+/.phpstorm.meta.php
+.idea/
+.DS_Store
+Thumbs.db
 *~
 *.bak
-Thumbs.db
-.DS_Store/
-.idea/
-*.ini
-*.phar
-vendor/
-build/
-tmp/
-/.phpstorm.meta.php
-index.php
-autoload.php
