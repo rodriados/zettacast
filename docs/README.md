@@ -1,22 +1,28 @@
 # Zettacast user guide
 
-Suppose you need to put today's date on a report. Reading the system clock is easy. Testing how your
-report looks on the last day of the year is harder if you have to wait until December 31.
+Suppose you need to put today's date on a report. Reading the system clock is easy.
+Testing how your report looks on the last day of the year is harder if you have
+to wait until December 31.
 
-You can give the report a clock through its constructor. That lets you choose a system clock for your
-application and a clock with a fixed date for a test. Passing a dependency to the object that needs it
-is called *dependency injection*.
+You can give the report a clock through its constructor. That lets you choose a
+system clock for your application and a clock with a fixed date for a test. Passing
+a dependency to the object that needs it is called *dependency injection*.
 
-Zettacast aims to generate the PHP that connects those objects when you build your application.
+Zettacast aims to generate the PHP that connects those objects when you build your
+application.
 
-> Zettacast is under development. The plain PHP examples work today. The Zettacast API shown here is proposed.
+> Zettacast is under development. The plain PHP examples work today. The Zettacast
+> API shown here is proposed.
 
 ## Getting started
 
-[Create your first report](getting-started.md) with ordinary PHP, then see which parts Zettacast would handle.
+[Create your first report](getting-started.md) with ordinary PHP, then see which
+parts Zettacast would handle.
 
 ## Concepts
 
-- [Bindings](concepts/bindings.md) explain how to choose an implementation for an interface.
+- [Bindings](concepts/bindings.md) explain how to choose an implementation for an
+  interface.
 - [Modules](concepts/modules.md) show where to keep those choices.
-- [Components](concepts/components.md) show how to request a report and supply its title at runtime.
+- [Components](concepts/components.md) show how to request a report and supply its
+  title at runtime.

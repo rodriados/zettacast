@@ -1,11 +1,13 @@
 # Getting started
 
-A report needs a title and a date. The person requesting the report supplies the title. A clock supplies
-the date. Keeping these inputs separate makes it easy to check the exact text of a report in a test.
+A report needs a title and a date. The person requesting the report supplies the
+title. A clock supplies the date. Keeping these inputs separate makes it easy to
+check the exact text of a report in a test.
 
 ## Create a report in PHP
 
-Save this example as `report.php` and run `php report.php` with PHP 8.2 or later. It needs no packages.
+Save this example as `report.php` and run `php report.php` with PHP 8.2 or later.
+It needs no packages.
 
 ```php
 <?php
@@ -40,16 +42,18 @@ $report = new Report(new SystemClock(), 'Annual report');
 echo $report->heading(), PHP_EOL;
 ```
 
-You should see `Annual report` followed by a dash and today's date in PHP's configured timezone.
-Try [substituting a fixed clock](concepts/bindings.md) to make the output predictable.
+You should see `Annual report` followed by a dash and today's date in PHP's configured
+timezone. Try [substituting a fixed clock](concepts/bindings.md) to make the output
+predictable.
 
 ## Let Zettacast supply the clock
 
 > Proposed API. The compiler and component factory are still under development.
 
-Keep the three types above. The [module](concepts/modules.md) would tell Zettacast which clock to use.
-The [component](concepts/components.md) would declare a method for creating reports. Once compiled,
-you could replace the last two lines of the example with the following calls.
+Keep the three types above. The [module](concepts/modules.md) would tell Zettacast
+which clock to use. The [component](concepts/components.md) would declare a method
+for creating reports. Once compiled, you could replace the last two lines of the
+example with the following calls.
 
 ```php
 $app = ApplicationComponent::create();
@@ -57,7 +61,8 @@ $report = $app->createReport('Annual report');
 echo $report->heading(), PHP_EOL;
 ```
 
-The title can change on every call. The choice of clock is already in the compiled PHP.
-Your application would need the runtime package and the compiled code. Only the build would need the compiler.
+The title can change on every call. The choice of clock is already in the compiled
+PHP. Your application would need the runtime package and the compiled code. Only
+the build would need the compiler.
 
 [Back to the user guide](README.md)

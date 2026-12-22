@@ -1,11 +1,13 @@
 <?php
 /**
  * Zettacast: a simple, fast and lightweight PHP dependency injection.
+ * @file Manages the active binder while a module configures its bindings.
  * @author Rodrigo Siqueira <rodriados@gmail.com>
  * @copyright 2015-present Rodrigo Siqueira
- * @package Zettacast
  * @license MIT License
  */
+declare(strict_types=1);
+
 namespace Zettacast;
 
 /**
@@ -21,10 +23,11 @@ abstract class AbstractModule implements ModuleInterface
     private ?BinderInterface $binder = null;
 
     /**
-     * Contributes bindings and other configurations for this module.
-     * @param BinderInterface $binder The binder to configure the module for.
+     * Contributes this module's bindings to the supplied binder.
+     * @param BinderInterface $binder The binder that receives the bindings.
+     * @return void Registers bindings directly on the binder.
      */
-    public final function useBinder(BinderInterface $binder): void
+    final public function useBinder(BinderInterface $binder): void
     {
         if (!is_null($this->binder)) {
             throw ModuleException::reentryIsNotAllowed();
@@ -39,8 +42,8 @@ abstract class AbstractModule implements ModuleInterface
     }
 
     /**
-     * Configures a binder via the exposed methods.
-     * @see AbstractModule::bind
+     * Declares the bindings for this module.
+     * @return void Applies the declarations to the active binder.
      */
-    protected abstract function configure(): void;
+    abstract protected function configure(): void;
 }

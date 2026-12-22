@@ -1,11 +1,13 @@
 <?php
 /**
  * Zettacast: a simple, fast and lightweight PHP dependency injection.
+ * @file Defines how a module contributes bindings to a binder.
  * @author Rodrigo Siqueira <rodriados@gmail.com>
  * @copyright 2015-present Rodrigo Siqueira
- * @package Zettacast
  * @license MIT License
  */
+declare(strict_types=1);
+
 namespace Zettacast;
 
 /**
@@ -16,8 +18,9 @@ namespace Zettacast;
 interface ModuleInterface
 {
     /**
-     * Contributes bindings and other configurations for this module.
-     * @param BinderInterface $binder The binder to configure the module for.
+     * Contributes this module's bindings to the supplied binder.
+     * @param BinderInterface $binder The binder that receives the bindings.
+     * @return void Registers bindings directly on the binder.
      */
     public function useBinder(BinderInterface $binder): void;
 }

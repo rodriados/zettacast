@@ -21,6 +21,19 @@
 	},
 	"require-dev": {
 		"rodriados/zettacast-compiler": "^0.1@dev",
-		"phpunit/phpunit": "^10.0"
+		"phpunit/phpunit": "^10.0",
+		"friendsofphp/php-cs-fixer": "^3.75",
+		"phpstan/phpstan": "^2.1"
+	},
+	"scripts": {
+		"lint": "php-cs-fixer fix --sequential --dry-run --diff",
+		"format": "php-cs-fixer fix --sequential",
+		"analyse": "phpstan analyse --no-progress",
+		"test": "phpunit --fail-on-empty-test-suite",
+		"check": [
+			"@lint",
+			"@analyse",
+			"@test"
+		]
 	}
 }

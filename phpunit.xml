@@ -2,18 +2,19 @@
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
     cacheDirectory=".phpunit.cache"
+    bootstrap="vendor/autoload.php"
+    failOnEmptyTestSuite="true"
     colors="true"
   >
+  <testsuites>
+    <testsuite name="Zettacast">
+      <directory suffix="Test.php">test</directory>
+    </testsuite>
+  </testsuites>
   <source>
     <include>
       <directory suffix=".php">./src/zettacast/src</directory>
       <directory suffix=".php">./src/zettacast-compiler/src</directory>
     </include>
   </source>
-  <coverage>
-    <report>
-      <clover outputFile="build/logs/clover.xml"/>
-    </report>
-  </coverage>
-  <logging/>
 </phpunit>

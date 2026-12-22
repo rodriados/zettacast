@@ -1,0 +1,9 @@
+parameters:
+    level: max
+    phpVersion: 80200
+    paths:
+        - src/zettacast/src
+        - src/zettacast-compiler/src
+        - test
+        - support
+    tmpDir: build/phpstan
