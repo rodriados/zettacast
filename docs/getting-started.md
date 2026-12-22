@@ -6,7 +6,7 @@ check the exact text of a report in a test.
 
 ## Create a report in PHP
 
-Save this example as `report.php` and run `php report.php` with PHP 8.2 or later.
+Save this example as `report.php` and run `php report.php` with PHP 8.4 or later.
 It needs no packages.
 
 ```php
@@ -48,7 +48,8 @@ predictable.
 
 ## Let Zettacast supply the clock
 
-> Proposed API. The compiler and component factory are still under development.
+> The component factory needs an implementation. The [runnable example](../README.md#try-it-locally)
+> supplies one by hand while the compiler is in development.
 
 Keep the three types above. The [module](concepts/modules.md) would tell Zettacast
 which clock to use. The [component](concepts/components.md) would declare a method

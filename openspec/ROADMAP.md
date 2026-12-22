@@ -11,14 +11,14 @@ the compiler.
 
 **Dependencies.** None. Start with the runtime and compiler packages in this repository.
 
-**Scope.** Agree on component creation, module configuration and fluent bindings.
-Document the report example, test the contracts with PHPUnit and replace Travis
-CI with GitHub Actions.
+**Scope.** Declare input names in `#[Component]`, accept values through `create()`
+and collect `bindTo()` and `bindInput()` declarations. Document the report example,
+test the contracts with PHPUnit and replace Travis CI with GitHub Actions.
 
-**Exit criteria.** The README matches the agreed API. The handwritten component
-passes the same checks locally and in CI, creates reports with different titles
-without the compiler installed and gives a useful error when its implementation
-is missing.
+**Exit criteria.** The README matches the agreed API. The handwritten implementation
+passes locally and in CI without the compiler installed. Its application component
+needs no constructor. Tests cover named inputs, rejection of integer keys, different
+report titles and missing implementations.
 
 ## Phase 1 — Dependency analysis
 
@@ -27,14 +27,16 @@ construct its result.
 
 **Dependencies.** Phase 0 provides the contracts and report fixture.
 
-**Scope.** Collect module bindings, follow constructor dependencies and match runtime
-arguments. Define how to handle conflicting bindings and shared instances. Validate
-the graph before generating PHP.
+**Scope.** Collect module bindings, apply explicit input mappings and match remaining
+declared inputs by unambiguous parameter name. Infer types and defaults from dependency
+constructors. Track method arguments separately. Define how to handle conflicting
+bindings and shared instances. Validate the graph before generating PHP.
 
-**Exit criteria.** The analyzer resolves the report's clock and identifies its title
-as a runtime input. Tests cover missing and conflicting bindings, unresolved scalar
-parameters and constructor cycles. Each diagnostic traces the problem from the component
-method to the affected dependency.
+**Exit criteria.** The analyzer resolves the report's clock, matches its timezone
+to a component input and identifies the report title as a method argument. Tests
+cover ambiguous names, unused inputs, incompatible types, intentional sharing, missing
+and conflicting bindings, unresolved scalar parameters and constructor cycles. Each
+diagnostic traces the problem from the component method to the affected dependency.
 
 ## Phase 2 — PHP code generation
 
@@ -43,7 +45,8 @@ method to the affected dependency.
 **Dependencies.** Phase 1 supplies the validated graph and lifetime rules.
 
 **Scope.** Provide a compilation command and emit readable PHP subclasses with typed
-methods, constructor calls and object sharing where specified.
+input constructors, entry points, dependency construction and object sharing where
+specified.
 
 **Exit criteria.** The command generates a subclass that passes the Phase 0 checks
 in place of the handwritten implementation. The application runs without the compiler,

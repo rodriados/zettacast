@@ -11,13 +11,13 @@ declare(strict_types=1);
 namespace Zettacast;
 
 /**
- * A helper class used to add bindings to an injector.
+ * Declares bindings while the compiler configures this module.
  * @since 1.0
  */
 abstract class AbstractModule implements ModuleInterface
 {
     /**
-     * The binder instance to which this module must configure.
+     * The binder is available only during configure().
      * @var BinderInterface|null The module's target binder instance.
      */
     private ?BinderInterface $binder = null;
@@ -39,6 +39,38 @@ abstract class AbstractModule implements ModuleInterface
         } finally {
             $this->binder = null;
         }
+    }
+
+    /**
+     * Provides access to the binder during configuration.
+     * @return BinderInterface The active binder.
+     * @throws ModuleException Outside a configuration call.
+     */
+    private function binder(): BinderInterface
+    {
+        return $this->binder ?? throw new ModuleException('Bindings require an active configure() call.');
+    }
+
+    /**
+     * Maps a requested type to its implementation.
+     * @param class-string $abstraction The requested type.
+     * @param class-string $implementation The concrete class to use.
+     * @return void Records the class binding.
+     */
+    final protected function bindTo(string $abstraction, string $implementation): void
+    {
+        $this->binder()->bindTo($abstraction, $implementation);
+    }
+
+    /**
+     * Maps constructor parameters to named component inputs.
+     * @param class-string $class The class receiving the inputs.
+     * @param array<string, string> $bindings Parameter names to input names.
+     * @return void Records the input mappings.
+     */
+    final protected function bindInput(string $class, array $bindings): void
+    {
+        $this->binder()->bindInput($class, $bindings);
     }
 
     /**

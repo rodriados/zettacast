@@ -1,7 +1,7 @@
 # Working on Zettacast
 
 Zettacast is a dependency injection compiler for PHP. Keep application code independent
-of compiler internals. Use PHP 8.2-compatible syntax and follow the formatting and
+of compiler internals. Use PHP 8.4-compatible syntax and follow the formatting and
 namespaces of the surrounding code.
 
 ## Before changing behavior
@@ -60,6 +60,9 @@ namespaces of the surrounding code.
 
 ## Verification
 
+- Mirror `src/<package>/` in `test/<package>/` for tests and fixtures.
+- Use PHP 8.4.1 or later in the 8.x series for the locked PHPUnit 13 toolchain.
+  Keep package and test code compatible with PHP 8.4.
 - Install locked dependencies with `composer install`. For package changes, run
   `composer validate --strict` for the root and each affected package manifest.
 - Run relevant tests with `vendor/bin/phpunit`. Check discovery and report failures
@@ -105,8 +108,9 @@ namespaces of the surrounding code.
 - Review wrapping, file headers and `@file` descriptions manually.
 - Run `composer lint` to check PHP style. Use `composer format` to fix it and
   review the diff before committing.
-- Use `composer analyse` for PHPStan at max targeting PHP 8.2. Resolve findings
+- Use `composer analyse` for PHPStan at max targeting PHP 8.4. Resolve findings
   at their source. Avoid broad exclusions and baselines.
-- Follow the [CI sequence](README.md#coding-standards). Run `composer validate --strict`
+- Follow the [CI checks](CONTRIBUTING.md#ci-checks). Use PHP 8.4 for coding
+  standards and all supported PHP versions for tests. Run `composer validate --strict`
   for the root and each package manifest. Run `composer install`, then `composer check`
   for lint, analysis and tests. Run `sh support/runtime.sh` for the production check.

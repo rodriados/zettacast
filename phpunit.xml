@@ -1,14 +1,17 @@
 <?xml version="1.0"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
+    xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/13.5/phpunit.xsd"
     cacheDirectory=".phpunit.cache"
-    bootstrap="vendor/autoload.php"
+    bootstrap="test/zettacast/fixtures.php"
     failOnEmptyTestSuite="true"
     colors="true"
   >
   <testsuites>
-    <testsuite name="Zettacast">
-      <directory suffix="Test.php">test</directory>
+    <testsuite name="zettacast">
+      <directory suffix="Test.php">test/zettacast</directory>
+    </testsuite>
+    <testsuite name="zettacast-compiler">
+      <directory suffix="Test.php">test/zettacast-compiler</directory>
     </testsuite>
   </testsuites>
   <source>

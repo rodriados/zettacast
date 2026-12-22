@@ -22,15 +22,65 @@ The output is always `Annual report - 2030-12-31`. The report itself stays uncha
 ## Choose an implementation
 
 A *binding* tells Zettacast which implementation to supply when a constructor asks
-for an interface. In the proposed API, this line inside a module selects the system
-clock.
+for an interface. This line inside a module selects the system clock.
 
 ```php
-$this->bind(Clock::class)->to(SystemClock::class);
+$this->bindTo(Clock::class, SystemClock::class);
 ```
 
-The argument to `bind()` is the type the constructor requests. The argument to `to()`
+The first argument to `bindTo()` is the type the constructor requests. The second
 is the class to instantiate. For a test build, you could choose `FixedClock::class`
 instead.
+
+## Map constructor parameters
+
+> Modules can pass these declarations to a binder today. The planned compiler will
+> resolve them.
+
+Suppose a reporting application stores reports in a database and emails them through
+a mail server. Both `Database` and `Mailer` accept `string $host` and `int $port`.
+Declaring just `host` and `port` would leave the compiler unable to tell which server
+you meant.
+
+Add these calls inside your module's `configure()` method. Each **key** names a
+constructor parameter. Each **value** names an input on the component.
+
+```php
+$this->bindInput(Database::class, [
+    'host' => 'databaseHost',
+    'port' => 'databasePort',
+]);
+
+$this->bindInput(Mailer::class, [
+    'host' => 'mailerHost',
+    'port' => 'mailerPort',
+]);
+```
+
+Declare those four inputs and supply their values when creating the component.
+
+```php
+#[Component(
+    modules: [ApplicationModule::class],
+    inputs: ['databaseHost', 'databasePort', 'mailerHost', 'mailerPort']
+)]
+abstract class ApplicationComponent extends AbstractComponent
+{
+    abstract public function getDatabase(): Database;
+    abstract public function getMailer(): Mailer;
+}
+
+$app = ApplicationComponent::create([
+    'databaseHost' => 'db.example.com',
+    'databasePort' => 3306,
+    'mailerHost' => 'smtp.example.com',
+    'mailerPort' => 587,
+]);
+```
+
+Explicit mappings take precedence. You can map just the parameters that need disambiguation
+and leave others to normal resolution. If both services intentionally share a host,
+map both `host` parameters to `serverHost` and replace the two host inputs with
+that single name in both the attribute and the call to `create()`.
 
 [Group bindings in a module](modules.md) · [User guide](../README.md)

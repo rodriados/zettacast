@@ -16,7 +16,9 @@ trap 'rm -rf "$workspace"' EXIT
 
 # Composer resolves the local packages relative to the root manifest.
 # Copy the source tree alongside the lock file to preserve those paths.
+mkdir -p "$workspace/test/zettacast"
 cp -R composer.json composer.lock src support/runtime-check.php "$workspace/"
+cp -R test/zettacast/fixtures test/zettacast/fixtures.php "$workspace/test/zettacast/"
 cd "$workspace"
 
 # Run the check from the production workspace so it uses the same

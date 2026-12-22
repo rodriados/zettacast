@@ -9,17 +9,23 @@ the compiler in production.
 
 ### Requirement: Component declaration
 The runtime SHALL expose a class attribute that associates an abstract component
-with its declared module classes.
+with its declared module classes and list of input names. Omitted lists SHALL default
+to empty.
 
 #### Scenario: Read module metadata
 - **WHEN** a tool reads `#[Component(modules: [ApplicationModule::class])]` on an
   application component
 - **THEN** it can retrieve the module class name without executing its configuration
 
+#### Scenario: Declare inputs without an application constructor
+- **WHEN** a tool reads `#[Component(inputs: ['timezone'])]` on a component without
+  a constructor
+- **THEN** it sees one input named `timezone` and an empty module list
+
 ### Requirement: Component creation
-Calling the inherited `create(): static` SHALL return an instance of the requested
-component using its autoloadable implementation without running module configuration
-or loading the compiler.
+Calling the inherited `create(array $inputs = []): static` SHALL return an instance
+of the requested component using its autoloadable implementation without running
+module configuration or loading the compiler.
 
 #### Scenario: Supply report titles at runtime
 - **GIVEN** the runtime and a compiled implementation are available without the
@@ -34,6 +40,46 @@ or loading the compiler.
 - **WHEN** the application creates components with the same short name in different
   namespaces
 - **THEN** each call returns the implementation corresponding to the requested namespace
+
+### Requirement: Named component inputs
+The factory SHALL accept values keyed by declared input name and preserve them across
+calls without requiring an application component constructor. Omitted optional inputs
+SHALL use the defaults encoded in the compiled implementation.
+
+#### Scenario: Supply a required input and omit an optional one
+- **GIVEN** a component with a required timezone and a locale defaulting to "en"
+- **WHEN** the application calls `create(['timezone' => 'UTC'])` and requests two
+  reports
+- **THEN** both calls have access to timezone "UTC" and locale "en"
+
+#### Scenario: Override a default in a different argument order
+- **WHEN** the application supplies the optional locale before the required timezone
+  in the input array
+- **THEN** the component receives both values by name
+
+#### Scenario: No required inputs
+- **WHEN** the application calls `create()` on a component with only optional inputs
+- **THEN** the component uses its compiled defaults
+
+### Requirement: Invalid component inputs
+The factory SHALL reject integer keys before invoking the constructor and propagate
+PHP constructor errors for missing, unknown or incorrectly typed inputs.
+
+#### Scenario: Positional or mixed keys
+- **WHEN** any key in the input array is an integer
+- **THEN** creation fails before the constructor runs
+
+#### Scenario: Required value omitted
+- **WHEN** the application omits a required timezone
+- **THEN** creation raises `ArgumentCountError`
+
+#### Scenario: Unknown name
+- **WHEN** the application supplies an input name absent from the component attribute
+- **THEN** creation fails with an error identifying the unknown name
+
+#### Scenario: Incompatible value
+- **WHEN** the application supplies an array for a string input
+- **THEN** creation raises `TypeError`
 
 ### Requirement: Missing implementation
 The runtime SHALL report a missing implementation at component creation with guidance

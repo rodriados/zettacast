@@ -11,8 +11,8 @@ a dependency to the object that needs it is called *dependency injection*.
 Zettacast aims to generate the PHP that connects those objects when you build your
 application.
 
-> Zettacast is under development. The plain PHP examples work today. The Zettacast
-> API shown here is proposed.
+> Zettacast is under development. Try the [runtime example](../README.md#try-it-locally)
+> with a handwritten component. Automatic compilation is still under development.
 
 ## Getting started
 
