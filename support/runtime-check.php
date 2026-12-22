@@ -10,6 +10,9 @@ declare(strict_types=1);
 
 use Composer\InstalledVersions;
 use Zettacast\AbstractModule;
+use Zettacast\Test\ApplicationComponent;
+use Zettacast\Test\ApplicationModule;
+use Zettacast\Test\SystemClock;
 
 // Load the autoloader next to this copy of the script so the check
 // only sees packages installed in the temporary workspace.
@@ -31,4 +34,23 @@ foreach ($developmentPackages as $package) {
     if (InstalledVersions::isInstalled($package)) {
         throw new RuntimeException("Found $package in the production install.");
     }
+}
+
+// The handwritten component stands in for generated output. It must
+// create independent reports with the same component input.
+require __DIR__ . '/test/zettacast/fixtures.php';
+
+$app = ApplicationComponent::create(['timezone' => 'America/New_York']);
+foreach (['Annual report', 'Monthly report'] as $title) {
+    $report = $app->createReport($title);
+    if ($report->title !== $title || !$report->clock instanceof SystemClock
+        || $report->clock->now()->getTimezone()->getName() !== 'America/New_York') {
+        throw new RuntimeException("Unexpected report for $title");
+    }
+
+    echo $report->title, ' - ', $report->clock->timezone, PHP_EOL;
+}
+
+if (ApplicationModule::$configurations !== 0) {
+    throw new RuntimeException('A module ran at runtime.');
 }

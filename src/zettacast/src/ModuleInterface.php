@@ -11,8 +11,7 @@ declare(strict_types=1);
 namespace Zettacast;
 
 /**
- * A module contributes configuration information, typically interface bindings,
- * which will be used to create an injector.
+ * A module contributes bindings to the compiler.
  * @since 1.0
  */
 interface ModuleInterface
