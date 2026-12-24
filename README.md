@@ -1,6 +1,7 @@
 # Zettacast
 ![license MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 ![version dev](https://img.shields.io/badge/version-dev-red.svg)
+[![CI](https://img.shields.io/github/check-suites/rodriados/zettacast/master?logo=github)](https://github.com/rodriados/zettacast/actions)
 
 Zettacast is a lightweight dependency injection compiler for PHP, currently under
 development.
