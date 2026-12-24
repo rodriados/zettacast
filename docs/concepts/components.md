@@ -1,7 +1,7 @@
 # Components
 
 > The factory loads an implementation through your autoloader. The [runnable example](../../README.md#try-it-locally)
-> supplies it by hand. Automatic input matching and code generation are planned.
+> supplies it by hand. The analyzer matches inputs today. PHP generation is planned.
 
 A component lists the objects your application needs to create. For the [report example](../getting-started.md),
 declare a method returning `Report` and name the [module](modules.md) that supplies
@@ -27,6 +27,12 @@ $app = ApplicationComponent::create();
 $annual = $app->createReport('Annual report');
 $monthly = $app->createReport('Monthly report');
 ```
+
+The analyzer matches each method argument by name and type to the immediate
+result constructor. For example, `$title` supplies `Report`. It cannot supply
+a parameter deeper in the graph, such as the timezone of a clock. A component
+input targeting the same title would conflict with the method argument.
+A [singleton](modules.md#share-a-clock) cannot capture a per-call argument.
 
 ## Supply a value once per component
 
@@ -66,15 +72,16 @@ accepts a string named `timezone` with a default of `UTC` and passes it to the c
 The factory forwards the array by name, so key order does not matter. Call `create()`
 to use the default.
 
-### Planned automatic matching
+### Automatic matching
 
-The compiler would find one constructor parameter named `$timezone` and infer its
-`string` type and `UTC` default from `SystemClock`. Both reports use the supplied
-time zone.
+The [analyzer](../analysis.md) finds one constructor parameter named `$timezone`.
+It infers an optional string because `SystemClock` declares a default. PHP
+supplies `'UTC'` when the constructor argument is omitted. The analyzer never
+reads the default value or constructs the clock.
 
-If several constructors use the same parameter name, [map each input explicitly](bindings.md#map-constructor-parameters).
-An unused input name or incompatible types for a shared input would cause compilation
-to fail.
+The same parameter can be reached from multiple methods. When several distinct
+constructors accept the same name, [map each input explicitly](bindings.md#map-constructor-parameters).
+Analysis rejects ambiguous names, unused inputs and incompatible shared types.
 
 ## Input errors
 

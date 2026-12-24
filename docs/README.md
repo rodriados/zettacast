@@ -12,7 +12,8 @@ Zettacast aims to generate the PHP that connects those objects when you build yo
 application.
 
 > Zettacast is under development. Try the [runtime example](../README.md#try-it-locally)
-> with a handwritten component. Automatic compilation is still under development.
+> with a handwritten component. Dependency analysis is available.
+> PHP generation is still under development.
 
 ## Getting started
 
@@ -26,3 +27,5 @@ parts Zettacast would handle.
 - [Modules](concepts/modules.md) show where to keep those choices.
 - [Components](concepts/components.md) show how to request a report and supply its
   title at runtime.
+- [Dependency analysis](analysis.md) shows how to check the report component and
+  trace a missing binding.

@@ -74,6 +74,8 @@ final class ModuleLifecycleTest extends TestCase
     public function testExceptionPreservesPreviousFailure(): void
     {
         $cause = ZettacastException::notImplemented('configure');
+        self::assertSame($cause, ModuleException::expectedModule($cause)->getPrevious());
+        self::assertSame($cause, ModuleException::configurationRequired($cause)->getPrevious());
         self::assertSame($cause, ModuleException::reentryIsNotAllowed($cause)->getPrevious());
     }
 }

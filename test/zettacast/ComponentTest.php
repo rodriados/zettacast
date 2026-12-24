@@ -28,12 +28,14 @@ final class ComponentTest extends TestCase
     {
         $before = ApplicationModule::$configurations;
         $app = ApplicationComponent::create();
+
         foreach (['Annual', 'Monthly'] as $title) {
             $report = $app->createReport($title);
             self::assertSame($title, $report->title);
             self::assertInstanceOf(SystemClock::class, $report->clock);
             self::assertSame('UTC', $report->clock->timezone);
         }
+
         self::assertSame($before, ApplicationModule::$configurations);
     }
 
@@ -65,11 +67,12 @@ final class ComponentTest extends TestCase
      */
     public function testRequiredInputAndOptionalDefaultPersistAcrossCalls(): void
     {
-        $app = OtherComponent::create(['timezone' => 'America/Campo_Grande']);
+        $app = OtherComponent::create(['timezone' => 'America/New_York']);
+
         foreach (['Annual', 'Monthly'] as $title) {
             $report = $app->createReport($title);
             self::assertInstanceOf(SystemClock::class, $report->clock);
-            self::assertSame('America/Campo_Grande', $report->clock->timezone);
+            self::assertSame('America/New_York', $report->clock->timezone);
             self::assertSame('en', $report->locale);
         }
     }
@@ -125,6 +128,7 @@ final class ComponentTest extends TestCase
     public function testPositionalInputIsRejected(): void
     {
         $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Component inputs must be keyed by name.');
         ApplicationComponent::create(['UTC']);
     }
 
@@ -136,5 +140,34 @@ final class ComponentTest extends TestCase
     {
         $this->expectException(\InvalidArgumentException::class);
         OtherComponent::create(['timezone' => 'UTC', 3 => 'en']);
+    }
+
+    /**
+     * Leaves absent values to each service constructor.
+     * @return void Fails if defaults are shared across services.
+     */
+    public function testServiceDefaults(): void
+    {
+        $services = ServiceComponent::create();
+        $database = $services->database();
+        $mailer = $services->mailer();
+        self::assertSame('localhost', $database->host);
+        self::assertSame('smtp.example.com', $mailer->host);
+        self::assertNotSame($database->clock, $mailer->clock);
+        self::assertNotSame($database->clock, $services->database()->clock);
+    }
+
+    /**
+     * Passes explicit null and a shared clock to both services.
+     * @return void Fails if a supplied value is replaced by a default.
+     */
+    public function testSharedServiceInputs(): void
+    {
+        $clock = new SystemClock();
+        $shared = ServiceComponent::create(['clock' => $clock, 'serverHost' => null]);
+        self::assertNull($shared->database()->host);
+        self::assertNull($shared->mailer()->host);
+        self::assertSame($clock, $shared->database()->clock);
+        self::assertSame($clock, $shared->mailer()->clock);
     }
 }

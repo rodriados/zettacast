@@ -18,8 +18,12 @@ final readonly class Mailer
 {
     /**
      * Configures the service.
-     * @param string $host The shared server name.
+     * @param ?string $host The shared server name.
+     * @param Clock $clock The service clock.
      * @return void Stores the host.
      */
-    public function __construct(public string $host) {}
+    public function __construct(
+        public ?string $host = 'smtp.example.com',
+        public Clock $clock = new SystemClock(),
+    ) {}
 }

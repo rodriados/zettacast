@@ -26,7 +26,7 @@ imports to keep class references short.
 | `Analysis` | `ComponentAnalyzer`, `DependencyPath`, `DependencyStep` |
 | `Analysis\Binding` | Binding declarations, collector, registry and their interfaces |
 | `Analysis\Graph` | `ComponentGraph`, entry points, argument types and `Scope` |
-| `Analysis\Resolution` | `DependencyResolver`, `InputResolver`, `ResolutionFrame` |
+| `Analysis\Resolution` | `DependencyResolver`, `InputResolver`, `ResolutionFrame`, `ResolutionStack` |
 | `Exception` | Compiler exceptions and `ErrorCode` |
 
 ### Compiler boundary
@@ -198,16 +198,14 @@ An invalid explicit binding is an error even when a default exists.
 
 ### Iterative dependency traversal
 
-For each entry point, `DependencyResolver` walks constructors depth first using
-an `SplStack` of mutable, internal `ResolutionFrame` objects. Each frame tracks
-the requested type, implementation, scope, incoming step, next parameter and
-arguments collected so far. Advance the parent cursor before pushing a child.
-Pop completed frames and attach their results to the parent in parameter order.
-This keeps PHP call depth independent of the dependency chain.
+For each entry point, `DependencyResolver` walks constructors depth first.
+Each `ResolutionFrame` uses its completed argument count to identify the next
+parameter. A child fills that slot when it finishes. Only the root frame can
+use method arguments.
 
-Track active implementations in a set alongside the stack. Check before pushing
-and remove on pop. A repeated active implementation closes a cycle. Sibling
-branches can request the same implementation independently.
+`ResolutionStack` keeps an `SplStack` of frames and a set of active implementations
+in sync. Pushing an active implementation reports a cycle. Popping a completed
+frame lets sibling branches request the same implementation independently.
 
 ### Dependency paths
 

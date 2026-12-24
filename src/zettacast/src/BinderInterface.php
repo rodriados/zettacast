@@ -32,6 +32,14 @@ interface BinderInterface
     public function bindTo(string $abstraction, string $implementation): void;
 
     /**
+     * Shares one instance per binding within a component.
+     * @param class-string $abstraction The requested type.
+     * @param class-string $implementation The concrete class to use.
+     * @return void Records the class binding.
+     */
+    public function bindSingleton(string $abstraction, string $implementation): void;
+
+    /**
      * Maps constructor parameters to named component inputs.
      * @param class-string $class The class receiving the inputs.
      * @param array<string, string> $bindings Parameter names to input names.
