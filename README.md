@@ -49,7 +49,8 @@ abstract class ApplicationComponent extends AbstractComponent
 ```
 
 A build tool calls `configure()` to collect the class bindings and input mappings.
-Custom binders must implement `bindTo()` and `bindInput()` alongside `install()`.
+Custom binders now implement `bindSingleton()` alongside `install()`, `bindTo()`
+and `bindInput()`. See [module lifetimes](docs/concepts/modules.md#share-a-clock).
 Once a component implementation is available, your application can create a report
 in two lines.
 
@@ -67,11 +68,13 @@ See the [user guide](docs/README.md) for a step-by-step example and an introduct
 to bindings, modules and components.
 
 ## Try it locally
-The runtime and module contracts are available in this repository. The compiler
-is still under development. The [report example](support/runtime-check.php) loads
-a [handwritten subclass](test/zettacast/fixtures/Generated/ApplicationComponent.php) in place
-of generated code. With PHP 8.4 or later and Composer, run this from the repository
-root.
+You can [analyze the report component](docs/analysis.md) with the development
+dependencies installed. PHP generation is still under development.
+
+The [report example](support/runtime-check.php) loads
+a [handwritten subclass](test/zettacast/fixtures/Generated/ApplicationComponent.php)
+in place of generated code. With PHP 8.4 or later and Composer, run this from
+the repository root.
 
 ```sh
 sh support/runtime.sh

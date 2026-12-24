@@ -1,7 +1,7 @@
 <?php
 /**
  * Zettacast: a simple, fast and lightweight PHP dependency injection.
- * @file Reports missing component implementations.
+ * @file Reports failures during component creation.
  * @author Rodrigo Siqueira <rodriados@gmail.com>
  * @copyright 2015-present Rodrigo Siqueira
  * @license MIT License
@@ -10,12 +10,23 @@ declare(strict_types=1);
 
 namespace Zettacast;
 
+use InvalidArgumentException;
+
 /**
- * A failure to locate a compiled component.
+ * Reports component lookup and input errors.
  * @since 1.0
  */
 final class ComponentException extends ZettacastException
 {
+    /**
+     * Reports an integer key in the component input map.
+     * @return InvalidArgumentException The named input requirement.
+     */
+    public static function inputsMustBeNamed(): InvalidArgumentException
+    {
+        return new InvalidArgumentException('Component inputs must be keyed by name.');
+    }
+
     /**
      * Explains how to make a compiled component available.
      * @param class-string $component The requested component class.

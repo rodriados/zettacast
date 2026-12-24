@@ -20,6 +20,32 @@ use Throwable;
 class ModuleException extends ZettacastException
 {
     /**
+     * Reports a class that does not implement the module contract.
+     * @param Throwable|null $previous The underlying failure, if any.
+     * @return static An exception describing the invalid module.
+     */
+    public static function expectedModule(?Throwable $previous = null): static
+    {
+        return new static(
+            message: "Expected a module class.",
+            previous: $previous,
+        );
+    }
+
+    /**
+     * Reports a binding declared outside module configuration.
+     * @param Throwable|null $previous The underlying failure, if any.
+     * @return static An exception describing the missing configuration.
+     */
+    public static function configurationRequired(?Throwable $previous = null): static
+    {
+        return new static(
+            message: "Bindings require an active configure() call.",
+            previous: $previous,
+        );
+    }
+
+    /**
      * Reports an attempt to configure a module that is already active.
      * @param Throwable|null $previous The underlying failure, if any.
      * @return static An exception describing the rejected reentry.

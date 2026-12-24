@@ -48,7 +48,7 @@ abstract class AbstractModule implements ModuleInterface
      */
     private function binder(): BinderInterface
     {
-        return $this->binder ?? throw new ModuleException('Bindings require an active configure() call.');
+        return $this->binder ?? throw ModuleException::configurationRequired();
     }
 
     /**
@@ -60,6 +60,17 @@ abstract class AbstractModule implements ModuleInterface
     final protected function bindTo(string $abstraction, string $implementation): void
     {
         $this->binder()->bindTo($abstraction, $implementation);
+    }
+
+    /**
+     * Shares one instance per binding within a component.
+     * @param class-string $abstraction The requested type.
+     * @param class-string $implementation The concrete class to use.
+     * @return void Records the class binding.
+     */
+    final protected function bindSingleton(string $abstraction, string $implementation): void
+    {
+        $this->binder()->bindSingleton($abstraction, $implementation);
     }
 
     /**

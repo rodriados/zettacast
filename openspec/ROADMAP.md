@@ -28,15 +28,18 @@ construct its result.
 **Dependencies.** Phase 0 provides the contracts and report fixture.
 
 **Scope.** Collect module bindings, apply explicit input mappings and match remaining
-declared inputs by unambiguous parameter name. Infer types and defaults from dependency
-constructors. Track method arguments separately. Define how to handle conflicting
-bindings and shared instances. Validate the graph before generating PHP.
+declared inputs by unambiguous parameter name. Infer input types and whether each
+input is required without evaluating defaults. Track method arguments separately.
+Define how to handle conflicting bindings and shared instances. Validate the graph
+before generating PHP.
 
 **Exit criteria.** The analyzer resolves the report's clock, matches its timezone
 to a component input and identifies the report title as a method argument. Tests
 cover ambiguous names, unused inputs, incompatible types, intentional sharing, missing
-and conflicting bindings, unresolved scalar parameters and constructor cycles. Each
-diagnostic traces the problem from the component method to the affected dependency.
+and conflicting bindings, unresolved scalar parameters and constructor cycles.
+Declaration conflicts identify both declarations and their modules during collection.
+Resolution errors trace the path from the component method to the affected dependency
+when one exists.
 
 ## Phase 2 — PHP code generation
 
@@ -46,7 +49,8 @@ diagnostic traces the problem from the component method to the affected dependen
 
 **Scope.** Provide a compilation command and emit readable PHP subclasses with typed
 input constructors, entry points, dependency construction and object sharing where
-specified.
+specified. Preserve explicit nulls and omit absent optional arguments so PHP applies
+each constructor’s defaults.
 
 **Exit criteria.** The command generates a subclass that passes the Phase 0 checks
 in place of the handwritten implementation. The application runs without the compiler,

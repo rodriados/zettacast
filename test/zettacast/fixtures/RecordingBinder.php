@@ -22,6 +22,9 @@ final class RecordingBinder implements BinderInterface
     /** @var list<array{class-string, class-string}> */
     public array $classes = [];
 
+    /** @var list<array{class-string, class-string}> */
+    public array $singletons = [];
+
     /** @var list<array{class-string, array<string, string>}> */
     public array $inputs = [];
 
@@ -44,6 +47,17 @@ final class RecordingBinder implements BinderInterface
     public function bindTo(string $abstraction, string $implementation): void
     {
         $this->classes[] = [$abstraction, $implementation];
+    }
+
+    /**
+     * Shares one instance per binding within a component.
+     * @param class-string $abstraction The requested type.
+     * @param class-string $implementation The concrete class to use.
+     * @return void Records the class binding.
+     */
+    public function bindSingleton(string $abstraction, string $implementation): void
+    {
+        $this->singletons[] = [$abstraction, $implementation];
     }
 
     /**

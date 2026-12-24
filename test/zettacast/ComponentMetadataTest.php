@@ -27,7 +27,7 @@ final class ComponentMetadataTest extends TestCase
     public function testReadingModulesDoesNotExecuteConfiguration(): void
     {
         $before = ApplicationModule::$configurations;
-        $metadata = (new ReflectionClass(ModuleComponent::class))->getAttributes(Component::class)[0]->newInstance();
+        $metadata = new ReflectionClass(ModuleComponent::class)->getAttributes(Component::class)[0]->newInstance();
 
         self::assertSame([ApplicationModule::class], $metadata->modules);
         self::assertSame([], $metadata->inputs);

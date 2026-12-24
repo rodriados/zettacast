@@ -147,6 +147,7 @@ final class ModuleTest extends TestCase
 
         $module->useBinder(new RecordingBinder());
         $this->expectException(ModuleException::class);
+        $this->expectExceptionMessage('Bindings require an active configure() call.');
         $module->declareClock();
     }
 
@@ -209,5 +210,32 @@ final class ModuleTest extends TestCase
             [Database::class, ['host' => 'serverHost']],
             [Mailer::class, ['host' => 'serverHost']],
         ], $binder->inputs);
+    }
+
+    /**
+     * Distinguishes the two class binding methods.
+     * @return void Fails if a singleton becomes a fresh binding.
+     */
+    public function testSingletonForwarding(): void
+    {
+        $binder = new RecordingBinder();
+
+        /**
+         * Shares the clock across component methods.
+         * @since 1.0
+         */
+        $binder->install(new class extends AbstractModule {
+            /**
+             * Declares the clock lifetime.
+             * @return void Requests one clock per component.
+             */
+            protected function configure(): void
+            {
+                $this->bindSingleton(Clock::class, SystemClock::class);
+            }
+        });
+
+        self::assertSame([], $binder->classes);
+        self::assertSame([[Clock::class, SystemClock::class]], $binder->singletons);
     }
 }

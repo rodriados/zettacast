@@ -34,8 +34,8 @@ instead.
 
 ## Map constructor parameters
 
-> Modules can pass these declarations to a binder today. The planned compiler will
-> resolve them.
+> The analyzer validates these mappings. The calls to the application component
+> below illustrate usage once a component implementation is available.
 
 Suppose a reporting application stores reports in a database and emails them through
 a mail server. Both `Database` and `Mailer` accept `string $host` and `int $port`.
@@ -82,5 +82,22 @@ Explicit mappings take precedence. You can map just the parameters that need dis
 and leave others to normal resolution. If both services intentionally share a host,
 map both `host` parameters to `serverHost` and replace the two host inputs with
 that single name in both the attribute and the call to `create()`.
+
+## Constructor defaults
+
+After matching supplied inputs and method arguments, the analyzer checks for an
+explicit class binding. Without one, a parameter such as `?SystemClock $clock = null`
+keeps its default. Automatic construction applies to required concrete dependencies.
+A required interface such as `Clock` needs a binding.
+
+Suppose both services map `$host` to `serverHost`. If Database defaults to
+`'localhost'` and Mailer to `'smtp.example.com'`, omitting the input preserves
+both defaults. Supplying a host overrides both. If either parameter requires
+a value, `create()` requires the shared input.
+
+Both parameters must have identical types, including nullability. Passing
+`null` explicitly supplies a value, so both must allow null. Similarly, passing
+an object shares that instance. Omitting it lets each constructor evaluate its
+own default.
 
 [Group bindings in a module](modules.md) · [User guide](../README.md)

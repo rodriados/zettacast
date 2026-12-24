@@ -43,9 +43,14 @@ require __DIR__ . '/test/zettacast/fixtures.php';
 $app = ApplicationComponent::create(['timezone' => 'America/New_York']);
 foreach (['Annual report', 'Monthly report'] as $title) {
     $report = $app->createReport($title);
-    if ($report->title !== $title || !$report->clock instanceof SystemClock
-        || $report->clock->now()->getTimezone()->getName() !== 'America/New_York') {
-        throw new RuntimeException("Unexpected report for $title");
+    $timezone = match (true) {
+        $report->title !== $title => throw new RuntimeException("Unexpected title for $title."),
+        !$report->clock instanceof SystemClock => throw new RuntimeException("Unexpected clock for $title."),
+        default => $report->clock->now()->getTimezone()->getName(),
+    };
+
+    if ($timezone !== 'America/New_York') {
+        throw new RuntimeException("Unexpected time zone $timezone for $title.");
     }
 
     echo $report->title, ' - ', $report->clock->timezone, PHP_EOL;
